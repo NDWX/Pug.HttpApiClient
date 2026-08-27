@@ -15,6 +15,7 @@
 		<PackageVersion>0.6.1</PackageVersion>
 		<PackageId>Pug.HttpApiClient</PackageId>
 		<PackageTags>Pug HTTP API Client Helpers</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
 		<PackageReleaseNotes>
@@ -45,6 +46,10 @@
 
 	<ItemGroup>
 	  <Compile Remove="AnonymousAuthentication.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="README.md" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 	<ItemGroup>

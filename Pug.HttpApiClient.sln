@@ -1,16 +1,16 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient", "Pug.HttpApiClient\Pug.HttpApiClient.csproj", "{37F48F83-47E9-4D18-ABFE-BF34F1C5DFFB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient", "src\Pug.HttpApiClient\Pug.HttpApiClient.csproj", "{37F48F83-47E9-4D18-ABFE-BF34F1C5DFFB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.OAuth2", "Pug.HttpApiClient.OAuth2\Pug.HttpApiClient.OAuth2.csproj", "{837284DC-EE02-4A93-8934-E43D4CF0767D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.OAuth2", "src\Pug.HttpApiClient.OAuth2\Pug.HttpApiClient.OAuth2.csproj", "{837284DC-EE02-4A93-8934-E43D4CF0767D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Common", "Pug.HttpApiClient.Common\Pug.HttpApiClient.Common.csproj", "{695AA373-79DE-4E9B-80E2-3713F4780DAA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Common", "src\Pug.HttpApiClient.Common\Pug.HttpApiClient.Common.csproj", "{695AA373-79DE-4E9B-80E2-3713F4780DAA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Tests", "Pug.HttpApiClient.Tests\Pug.HttpApiClient.Tests.csproj", "{3E7632E5-ABEC-49A2-972F-0260B7099955}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Tests", "src\Pug.HttpApiClient.Tests\Pug.HttpApiClient.Tests.csproj", "{3E7632E5-ABEC-49A2-972F-0260B7099955}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Tests.NetStandard", "Pug.HttpApiClient.Tests.NetStandard\Pug.HttpApiClient.Tests.NetStandard.csproj", "{C5653EEC-224D-4A11-AD60-7ADDC0FD8D8C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Tests.NetStandard", "src\Pug.HttpApiClient.Tests.NetStandard\Pug.HttpApiClient.Tests.NetStandard.csproj", "{C5653EEC-224D-4A11-AD60-7ADDC0FD8D8C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Tests.Integration", "Pug.HttpApiClient.Tests.Integration\Pug.HttpApiClient.Tests.Integration.csproj", "{B4D30313-0AB0-4680-BE32-BFAAAEB40936}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.HttpApiClient.Tests.Integration", "src\Pug.HttpApiClient.Tests.Integration\Pug.HttpApiClient.Tests.Integration.csproj", "{B4D30313-0AB0-4680-BE32-BFAAAEB40936}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -23,7 +23,7 @@ Where a member's name or signature promises something its implementation does no
 recorded in the source in a `<remarks>` block or comment containing the word `DIVERGENCE`:
 
 ```bash
-grep -rn "DIVERGENCE" --include=*.cs Pug.HttpApiClient/ Pug.HttpApiClient.Common/ Pug.HttpApiClient.OAuth2/
+grep -rn "DIVERGENCE" --include=*.cs src/Pug.HttpApiClient/ src/Pug.HttpApiClient.Common/ src/Pug.HttpApiClient.OAuth2/
 ```
 
 Each note states the observable consequence, whether there is a legitimate rationale (several are
@@ -46,9 +46,9 @@ Three test projects, all running on a `net10.0` test host:
 
 ```bash
 dotnet build Pug.HttpApiClient.sln -m:1
-dotnet test  Pug.HttpApiClient.Tests -m:1
-dotnet test  Pug.HttpApiClient.Tests.NetStandard -m:1
-sg docker -c "dotnet test Pug.HttpApiClient.Tests.Integration -m:1"
+dotnet test  src/Pug.HttpApiClient.Tests -m:1
+dotnet test  src/Pug.HttpApiClient.Tests.NetStandard -m:1
+sg docker -c "dotnet test src/Pug.HttpApiClient.Tests.Integration -m:1"
 ```
 
 ### Before adding tests

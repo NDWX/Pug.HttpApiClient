@@ -8,9 +8,9 @@ on:
 env:
   BuildConfiguration: debug
   Solution: Pug.HttpApiClient.sln
-  HttpApiClientProject: Pug.HttpApiClient/Pug.HttpApiClient.csproj
-  CommonProject: Pug.HttpApiClient.Common/Pug.HttpApiClient.Common.csproj
-  OAuth2HttpApiClientProject: Pug.HttpApiClient.OAuth2/Pug.HttpApiClient.OAuth2.csproj
+  HttpApiClientProject: src/Pug.HttpApiClient/Pug.HttpApiClient.csproj
+  CommonProject: src/Pug.HttpApiClient.Common/Pug.HttpApiClient.Common.csproj
+  OAuth2HttpApiClientProject: src/Pug.HttpApiClient.OAuth2/Pug.HttpApiClient.OAuth2.csproj
 
 jobs:
   build:
