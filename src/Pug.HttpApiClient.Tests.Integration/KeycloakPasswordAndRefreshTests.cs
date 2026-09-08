@@ -39,11 +39,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			return (RefreshableAccessToken)property.GetValue( manager );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public void Constructor_PasswordClientWithValidCredentials_SeedsRealRefreshableAccessToken()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			PasswordAccessTokenManager manager = new (
 					new Uri( _keycloak.Issuer ), "password-client", "password-secret",
 					"alice", "alice-password", "openid", _keycloak.HttpClientFactory );
@@ -55,11 +53,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.False( string.IsNullOrWhiteSpace( seedToken.RefreshToken ) );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public void GetAccessToken_RefreshTokenManagerSeededFromPasswordFlow_ReturnsNewRealToken()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			PasswordAccessTokenManager passwordManager = new (
 					new Uri( _keycloak.Issuer ), "password-client", "password-secret",
 					"alice", "alice-password", "openid", _keycloak.HttpClientFactory );
@@ -77,11 +73,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.NotEqual( seedToken.Token, refreshed.Token );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public void Constructor_PasswordClientWithWrongPassword_ThrowsAuthenticationExceptionWithInvalidGrant()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			AuthenticationException exception = Assert.Throws<AuthenticationException>( () =>
 					new PasswordAccessTokenManager(
 							new Uri( _keycloak.Issuer ), "password-client", "password-secret",
@@ -90,11 +84,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.Contains( "invalid_grant", exception.Message );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task RawTokenRequest_WrongPassword_ReportsActualHttpStatus()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			using HttpClient httpClient = _keycloak.HttpClientFactory.CreateClient();
 
 			using HttpRequestMessage request = new ( HttpMethod.Post, $"{_keycloak.Issuer}/protocol/openid-connect/token" )
@@ -122,11 +114,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 
 			Assert.Contains( "invalid_grant", body );
 		}
-		[SkippableFact]
+		[Fact]
 		public void GetAccessToken_RealKeycloakRotatingRefreshTokens_SubsequentRefreshesSucceed()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			// The realm sets revokeRefreshToken/refreshTokenMaxReuse 0, so Keycloak issues a NEW refresh
 			// token on every refresh and rejects any token presented twice. rotating-client's access tokens
 			// live 1s, which is inside the manager's 5s expiry margin, so the second GetAccessToken() is a

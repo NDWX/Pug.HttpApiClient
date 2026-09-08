@@ -1,4 +1,4 @@
-name: master - build and NuGet publish
+name: publish NuGet packages
 
 on:
   push:
@@ -6,11 +6,22 @@ on:
       - main
 
 env:
-  BuildConfiguration: release
+  # Must match the solution's configuration name exactly. A solution build maps the value onto the
+  # .sln's "Debug"/"Release" configurations, so a lowercase value still writes to bin/Release, while a
+  # project-level --configuration is used verbatim and would look in bin/release - which does not exist
+  # on a case-sensitive filesystem. Both the test steps and "dotnet pack --no-build" depend on this.
+  BuildConfiguration: Release
   Solution: Pug.HttpApiClient.sln
   HttpApiClientProject: src/Pug.HttpApiClient/Pug.HttpApiClient.csproj
   CommonProject: src/Pug.HttpApiClient.Common/Pug.HttpApiClient.Common.csproj
   OAuth2HttpApiClientProject: src/Pug.HttpApiClient.OAuth2/Pug.HttpApiClient.OAuth2.csproj
+  UnitTestProject: src/Pug.HttpApiClient.Tests/Pug.HttpApiClient.Tests.csproj
+  NetStandardTestProject: src/Pug.HttpApiClient.Tests.NetStandard/Pug.HttpApiClient.Tests.NetStandard.csproj
+  IntegrationTestProject: src/Pug.HttpApiClient.Tests.Integration/Pug.HttpApiClient.Tests.Integration.csproj
+  # Every suite writes its OpenCover report under here, each in its own generated subdirectory, which
+  # is what the scanner's **/coverage.opencover.xml glob picks up.
+  CoverageFolder: coverage
+  CoverageSettings: coverlet.runsettings
   PackagesBaseFolder: packages
 
 jobs:
@@ -39,14 +50,22 @@ jobs:
       - name: Restore NuGet packages
         run: dotnet restore ${{env.Solution}}
 
-      - name: Build Models project
-        run: dotnet build --nologo --no-restore --configuration ${{env.BuildConfiguration}} ${{env.HttpApiClientProject}}
+      - name: Build solution
+        run: dotnet build --nologo --no-restore --configuration ${{env.BuildConfiguration}} ${{env.Solution}}
 
-      - name: Build Common project
-        run: dotnet build --nologo --no-restore --configuration ${{env.BuildConfiguration}} ${{env.CommonProject}}
+      - name: Verify Docker and pre-pull Keycloak
+        run: |
+          docker info
+          docker pull quay.io/keycloak/keycloak:26.0
 
-      - name: Build Main project
-        run: dotnet build --nologo --no-restore --configuration ${{env.BuildConfiguration}} ${{env.OAuth2HttpApiClientProject}}
+      - name: Unit tests
+        run: dotnet test --no-build --nologo --configuration ${{env.BuildConfiguration}} --collect:"XPlat Code Coverage" --settings ${{env.CoverageSettings}} --results-directory ${{env.CoverageFolder}} ${{env.UnitTestProject}}
+
+      - name: NetStandard tests
+        run: dotnet test --no-build --nologo --configuration ${{env.BuildConfiguration}} --collect:"XPlat Code Coverage" --settings ${{env.CoverageSettings}} --results-directory ${{env.CoverageFolder}} ${{env.NetStandardTestProject}}
+
+      - name: Integration tests
+        run: dotnet test --no-build --nologo --configuration ${{env.BuildConfiguration}} --collect:"XPlat Code Coverage" --settings ${{env.CoverageSettings}} --results-directory ${{env.CoverageFolder}} ${{env.IntegrationTestProject}}
 
       - name: End Sonar scan
         run: dotnet sonarscanner end /d:sonar.token=${{ secrets.SONAR_TOKEN }}

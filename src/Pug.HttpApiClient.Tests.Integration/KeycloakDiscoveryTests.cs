@@ -17,11 +17,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			_keycloak = keycloak;
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task GetOpenIdConfigurationAsync_PathBearingIssuer_ReturnsRealProviderEndpoints()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			// Same construction AccessTokenManager.GetOpenIdConfiguration[Async] performs internally -
 			// Fix A lives in the HttpApiClient constructor, so this exercises it directly against a
 			// path-bearing issuer (".../realms/acme"), which is exactly what the old BaseAddress logic

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Coverage settings shared by all three test projects.
+
+	SonarCloud is configured (in both workflows) with
+	sonar.cs.opencover.reportsPaths=**/coverage.opencover.xml, so the collector must emit OpenCover
+	rather than its Cobertura default - the file name follows the format, so this element is what
+	makes the scanner's glob resolve.
+
+	Only the three shipped libraries are measured. Without an explicit Include the report also covers
+	xunit, Moq and Testcontainers, which drags the reported percentage around for reasons that have
+	nothing to do with this code.
+-->
+<RunSettings>
+	<DataCollectionRunSettings>
+		<DataCollectors>
+			<DataCollector friendlyName="XPlat code coverage">
+				<Configuration>
+					<Format>opencover</Format>
+					<Include>[Pug.HttpApiClient]*,[Pug.HttpApiClient.Common]*,[Pug.HttpApiClient.OAuth2]*</Include>
+					<ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+					<IncludeTestAssembly>false</IncludeTestAssembly>
+					<SingleHit>false</SingleHit>
+					<!--
+						Must stay false. With SourceLink enabled coverlet writes each file's path as a
+						raw.githubusercontent.com URL pinned to a commit hash; SonarCloud matches coverage to
+						analysed sources by local path, so every report would be silently discarded and the
+						project would show 0% rather than an error.
+					-->
+					<UseSourceLink>false</UseSourceLink>
+				</Configuration>
+			</DataCollector>
+		</DataCollectors>
+	</DataCollectionRunSettings>
+</RunSettings>

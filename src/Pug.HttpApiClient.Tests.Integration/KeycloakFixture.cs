@@ -18,9 +18,6 @@ namespace Pug.HttpApiClient.Tests.Integration
 
 		private IContainer _container;
 
-		/// <summary>Why the container is unavailable, or <c>null</c> when it started.</summary>
-		public string SkipReason { get; private set; }
-
 		/// <summary>Issuer URL of the seeded realm - a path-bearing URL, as real providers use.</summary>
 		public string Issuer => $"{BaseUrl}/realms/acme";
 
@@ -30,33 +27,24 @@ namespace Pug.HttpApiClient.Tests.Integration
 
 		public async Task InitializeAsync()
 		{
-			string realmJson = Path.Combine( AppContext.BaseDirectory, "acme-realm.json" );
+			string realmJson = Path.Combine(AppContext.BaseDirectory, "acme-realm.json");
 
-			try
-			{
-				_container = new ContainerBuilder()
-							.WithImage( Image )
-							.WithEnvironment( "KC_BOOTSTRAP_ADMIN_USERNAME", "admin" )
-							.WithEnvironment( "KC_BOOTSTRAP_ADMIN_PASSWORD", "admin" )
-							.WithEnvironment( "KC_HEALTH_ENABLED", "true" )
-							.WithResourceMapping( new FileInfo( realmJson ), "/opt/keycloak/data/import/" )
-							.WithCommand( "start-dev", "--import-realm" )
-							.WithPortBinding( KeycloakPort, true )
-							.WithWaitStrategy(
-									Wait.ForUnixContainer()
-										.UntilHttpRequestIsSucceeded(
-											request => request.ForPath( "/realms/acme/.well-known/openid-configuration" )
-															.ForPort( KeycloakPort ) ) )
-							.Build();
+			_container = new ContainerBuilder()
+				.WithImage(Image)
+				.WithEnvironment("KC_BOOTSTRAP_ADMIN_USERNAME", "admin")
+				.WithEnvironment("KC_BOOTSTRAP_ADMIN_PASSWORD", "admin")
+				.WithEnvironment("KC_HEALTH_ENABLED", "true")
+				.WithResourceMapping(new FileInfo(realmJson), "/opt/keycloak/data/import/")
+				.WithCommand("start-dev", "--import-realm")
+				.WithPortBinding(KeycloakPort, true)
+				.WithWaitStrategy(
+					Wait.ForUnixContainer()
+						.UntilHttpRequestIsSucceeded(request => request
+							.ForPath("/realms/acme/.well-known/openid-configuration")
+							.ForPort(KeycloakPort)))
+				.Build();
 
-				await _container.StartAsync().ConfigureAwait( false );
-			}
-			catch( Exception exception )
-			{
-				// No reachable Docker daemon, no image, or startup failure: report it as a skip reason so the
-				// suite degrades to "not run" rather than to a wall of failures on a machine without Docker.
-				SkipReason = $"Keycloak container unavailable: {exception.GetType().Name}: {exception.Message}";
-			}
+			await _container.StartAsync().ConfigureAwait(false);
 		}
 
 		public async Task DisposeAsync()

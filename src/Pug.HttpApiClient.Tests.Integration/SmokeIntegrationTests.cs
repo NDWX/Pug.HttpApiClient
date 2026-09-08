@@ -16,11 +16,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			_keycloak = keycloak;
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task ClientCredentials_AgainstRealKeycloak_ReturnsUsableAccessToken()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			ClientAccessTokenManager manager = new (
 					new Uri( _keycloak.Issuer ), "api-client", "api-secret", "openid",
 					_keycloak.HttpClientFactory );

@@ -26,11 +26,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			_output = output;
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task GetAccessTokenAsync_ApiClientCredentials_ReturnsTokenWithMatchingIssuerAndAzp()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			ClientAccessTokenManager manager = new (
 					new Uri( _keycloak.Issuer ), "api-client", "api-secret", "openid",
 					_keycloak.HttpClientFactory );
@@ -48,11 +46,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.Equal( "api-client", clientIdentity );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task GetAccessTokenAsync_WrongClientSecret_ThrowsAuthenticationExceptionWithProviderMessage()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			ClientAccessTokenManager manager = new (
 					new Uri( _keycloak.Issuer ), "api-client", "wrong-secret", "openid",
 					_keycloak.HttpClientFactory );
@@ -66,11 +62,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.Contains( "unauthorized_client", exception.Message );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task RawTokenRequest_WrongClientSecret_ReportsActualHttpStatus()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			using HttpClient httpClient = _keycloak.HttpClientFactory.CreateClient();
 
 			using HttpRequestMessage request = new ( HttpMethod.Post, $"{_keycloak.Issuer}/protocol/openid-connect/token" )
@@ -101,11 +95,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.Contains( "unauthorized_client", body );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public void GetAccessToken_ShortLivedClientCalledTwiceSync_BothCallsReturnRealTokens()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			ClientAccessTokenManager manager = new (
 					new Uri( _keycloak.Issuer ), "short-lived-client", "short-secret", "openid",
 					_keycloak.HttpClientFactory );
@@ -122,11 +114,9 @@ namespace Pug.HttpApiClient.Tests.Integration
 			Assert.Equal( 3, second.Token.Split( '.' ).Length );
 		}
 
-		[SkippableFact]
+		[Fact]
 		public async Task GetAccessTokenAsync_ShortLivedClientCalledTwiceAsync_BothCallsReturnRealTokens()
 		{
-			Skip.If( _keycloak.SkipReason is not null, _keycloak.SkipReason );
-
 			ClientAccessTokenManager manager = new (
 					new Uri( _keycloak.Issuer ), "short-lived-client", "short-secret", "openid",
 					_keycloak.HttpClientFactory );
